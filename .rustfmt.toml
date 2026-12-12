@@ -1,0 +1,21 @@
+# cargo fmt will never finish, at some point it startet working
+#disable_all_formatting = true
+format_code_in_doc_comments = true
+
+style_edition = "2024"
+newline_style = "Unix"
+max_width = 100 # default
+#comment_width = 80
+#wrap_comments = true
+normalize_comments = true
+struct_field_align_threshold = 60
+enum_discrim_align_threshold = 60
+
+# use_small_heuristics
+single_line_if_else_max_width = 80
+single_line_let_else_max_width = 80
+
+reorder_impl_items = true
+reorder_imports = false
+imports_layout = "HorizontalVertical"
+use_field_init_shorthand = true
