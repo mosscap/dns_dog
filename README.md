@@ -76,6 +76,21 @@ cargo build --release
 cargo +nightly fmt
 ```
 
+**Features** (with binary sizes under Linux/libc)
+
+```shell
+# "no defaults": ~ 0,69 MB
+cargo build --release --no-default-features
+# "default/nativetls": ~ 1,5 MB, uses native tls library (SChannel on Windows, Secure Transport on macOS, OpenSSL on other systems)
+cargo build --release --no-default-features --features with_idna,with_tls,with_https,with_nativetls
+# nativetls_vendored: ~ 7,8 MB, statically link to a vendored copy of OpenSSL (feature has no effect on Windows and macOS)
+cargo build --release --no-default-features --features with_idna,with_tls,with_https,with_nativetls_vendored
+# rustls: ~  5,1 MB , pure rust implementation, using hardcoded Mozilla CA roots
+cargo build --release --no-default-features --features with_idna,with_tls,with_https,with_rustls
+# rustls_native_certs: ~ 5,1 MB, ... uses platform native certificate store
+cargo build --release --no-default-features --features with_idna,with_tls,with_https,with_rustls_native_certs
+```
+
 ### Docker/Podman
 
 To build the container image of dog, you can use Docker or Podman:<br/>
