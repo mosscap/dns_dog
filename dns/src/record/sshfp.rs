@@ -59,12 +59,14 @@ impl Wire for SSHFP {
 
 impl SSHFP {
     /// Returns the hexadecimal representation of the fingerprint.
-    #[allow(clippy::format_collect)]
     pub fn hex_fingerprint(&self) -> String {
+        use std::fmt::Write;
         self.fingerprint
             .iter()
-            .map(|byte| format!("{byte:02x}"))
-            .collect()
+            .fold(String::new(), |mut output, b| {
+                let _ = write!(output, "{b:02x}");
+                output
+            })
     }
 }
 

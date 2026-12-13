@@ -66,12 +66,14 @@ impl Wire for TLSA {
 
 impl TLSA {
     /// Returns the hexadecimal representation of the fingerprint.
-    #[allow(clippy::format_collect)]
     pub fn hex_certificate_data(&self) -> String {
+        use std::fmt::Write;
         self.certificate_data
             .iter()
-            .map(|byte| format!("{byte:02x}"))
-            .collect()
+            .fold(String::new(), |mut output, b| {
+                let _ = write!(output, "{b:02x}");
+                output
+            })
     }
 }
 
