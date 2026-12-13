@@ -4,7 +4,7 @@ description = "A command-line DNS client"
 
 authors = ["Benjamin Sago <ogham@bsago.me>", "Darrion Whitfield <dwhitfield@ramfield.net>"]
 categories = ["command-line-utilities"]
-edition = "2021"
+edition = "2024"
 exclude = [
     "/completions/*", "/man/*", "/xtests/*",
     "/dog-screenshot.png", "/Justfile", "/README.md", "/.rustfmt.toml", "/.travis.yml", "/Makefile",

@@ -3,7 +3,7 @@ name = "dns"
 version = "1.0.3"
 authors = ["Benjamin Sago <ogham@bsago.me>", "Darrion Whitfield <dwhitfield@ramfield.net>"]
 description = "The dns interaction component of the dog package"
-edition = "2021"
+edition = "2024"
 
 [lib]
 doctest = false

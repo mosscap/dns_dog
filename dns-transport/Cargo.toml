@@ -3,7 +3,7 @@ name = "dns-transport"
 version = "0.2.7"
 authors = ["Benjamin Sago <ogham@bsago.me>", "Darrion Whitfield <dwhitfield@ramfield.net>"]
 description = "The dog lib for preparing and communicating with dns servers and protocols"
-edition = "2021"
+edition = "2024"
 
 [lib]
 doctest = false
