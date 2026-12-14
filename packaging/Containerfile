@@ -5,11 +5,11 @@ WORKDIR /build
 
 RUN --mount=type=cache,target=/etc/apk/cache \
     apk add --update-cache
-# feature with_nativetls
+# feature with_nativetls # _vendored
 RUN --mount=type=cache,target=/etc/apk/cache \
-    apk add make openssl-dev openssl-libs-static
+    apk add make openssl-dev openssl-libs-static # perl
 
-COPY ./man /build/man
+COPY ./packaging/man /build/man
 COPY ./build.rs ./Cargo.toml /build/
 COPY ./dns /build/dns
 COPY ./dns-transport /build/dns-transport
