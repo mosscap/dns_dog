@@ -94,13 +94,14 @@ cargo build --release --no-default-features --features with_idna,with_tls,with_h
 ### Docker/Podman
 
 To build the container image of dog, you can use Docker or Podman:<br/>
-`podman build -t dog . --file ./packaging/Containerfile`
+`podman build -t dog:default . --file ./packaging/Containerfile`<br/>
+`podman build -t dog:rustls . --file ./packaging/Containerfile.rustls`
 
 You can then run it using the following command:<br/>
-`podman run -it --rm dog`
+`podman run -it --rm dog:<tag>`
 
 To run dog directly, you can then define the following alias:<br/>
-`alias dog="podman run -it --rm dog"`
+`alias dog="podman run -it --rm dog:<tag>"`
 
 ## License
 
